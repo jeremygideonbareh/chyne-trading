@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inventory | Chyne Trading Co.</title>
+<meta name="description" content="Pre-owned scooters and motorcycles at Chyne Trading Co., Upper Shillong. Filter by type, brand, price and year, then enquire on WhatsApp.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('chyne-motion') === 'off') document.documentElement.classList.add('reduced'); } catch (e) {}
+  if (matchMedia('(pointer: coarse)').matches) document.documentElement.classList.add('touch');
+</script>
+</head>
+<body data-page="inventory" class="is-light">
+<div class="curtain" aria-hidden="true"></div>
+
+<header class="nav is-solid" data-nav>
+  <a class="nav__logo" href="index.html" aria-label="Chyne Trading Co. home">
+    <svg class="mono mono--sm" viewBox="0 0 120 120" aria-hidden="true"><path d="M80.3 31.7 A40 40 0 1 0 80.3 88.3" fill="none" stroke="currentColor" stroke-width="11"/><path d="M46 25 H106 M74 25 V97" stroke="var(--rose)" stroke-width="10" fill="none"/></svg>
+    <span class="nav__word">Chyne</span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html#about">About</a>
+    <a href="inventory.html" aria-current="page">Inventory</a>
+    <a href="index.html#visit">Contact</a>
+  </nav>
+  <a class="nav__wa" href="#" data-wa="Hi Chyne Trading, I'm looking through your inventory." target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i><span>WhatsApp</span></a>
+</header>
+
+<main class="inv">
+  <section class="inv__head wrap" aria-labelledby="inv-title">
+    <p class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span>Inventory</p>
+    <h1 class="h1 split" id="inv-title">Inventory</h1>
+    <p class="lede">Every scooter and motorcycle Chyne has listed, available and sold. Tap a vehicle for full details and every photo.</p>
+    <div class="tabs" data-type role="tablist" aria-label="Vehicle type"><span class="tabs__ind" aria-hidden="true"></span></div>
+  </section>
+
+  <section class="wrap shop__body" aria-label="Vehicles">
+    <aside class="filters" data-filters aria-label="Filters" data-lenis-prevent>
+      <div class="filters__top">
+        <span class="filters__title">Filter</span>
+        <button class="link" type="button" data-reset>Clear all</button>
+        <button class="filters__close" type="button" data-filters-close aria-label="Close filters"><i class="ph-light ph-x" aria-hidden="true"></i></button>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Search</span>
+        <span class="search"><i class="ph-light ph-magnifying-glass" aria-hidden="true"></i><input type="search" data-q placeholder="Model, brand or colour" autocomplete="off"></span>
+      </label>
+
+      <fieldset class="group"><legend class="field__label">Availability</legend><div class="seg" data-status role="radiogroup"></div></fieldset>
+      <fieldset class="group"><legend class="field__label">Brand</legend><div class="checks" data-brands></div></fieldset>
+      <fieldset class="group"><legend class="field__label">Colour</legend><div class="swatches" data-colours></div></fieldset>
+      <fieldset class="group">
+        <legend class="field__label">Price <output data-price-out></output></legend>
+        <div class="range" data-price>
+          <input type="range" data-pmin aria-label="Minimum price" step="5000">
+          <input type="range" data-pmax aria-label="Maximum price" step="5000">
+          <span class="range__fill"></span>
+        </div>
+      </fieldset>
+      <div class="field-row">
+        <label class="field"><span class="field__label">Year from</span><select data-year></select></label>
+        <label class="field"><span class="field__label">Km up to</span>
+          <select data-km><option value="">Any</option><option value="10000">10,000</option><option value="25000">25,000</option><option value="35000">35,000</option><option value="50000">50,000</option></select>
+        </label>
+      </div>
+      <button class="btn btn--dark filters__apply" type="button" data-filters-close><span>Show <b data-count-btn>12</b> results</span></button>
+    </aside>
+
+    <div class="results">
+      <div class="results__bar">
+        <p class="results__count" aria-live="polite"><b data-count>12</b> <span data-count-label>vehicles</span></p>
+        <div class="results__tools">
+          <label class="sort"><span class="visually-hidden">Sort by</span>
+            <select data-sort>
+              <option value="featured">Available first</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="year-desc">Newest model year</option>
+              <option value="km-asc">Lowest kilometres</option>
+              <option value="posted-desc">Recently listed</option>
+            </select>
+          </label>
+          <div class="view" role="group" aria-label="Layout">
+            <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view"><i class="ph-light ph-squares-four" aria-hidden="true"></i></button>
+            <button type="button" data-view="list" aria-pressed="false" aria-label="List view"><i class="ph-light ph-rows" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="chips" data-chips></div>
+      <ul class="grid" data-grid></ul>
+      <div class="empty" data-empty hidden>
+        <h2 class="h3" data-empty-title>Nothing matches yet</h2>
+        <p data-empty-text>Try widening the price range or clearing a filter.</p>
+        <div class="empty__actions">
+          <button class="btn btn--dark" type="button" data-reset><span>Clear filters</span></button>
+          <a class="btn btn--ghost" href="#" data-wa="Hi Chyne Trading, I am looking for a specific two-wheeler." data-wa-empty target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i><span>Ask Chyne to find one</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating island: live count + filters (mobile) -->
+  <div class="island" data-island aria-hidden="true">
+    <span class="island__count"><b data-island-count>3</b> available</span>
+    <span class="island__sep" aria-hidden="true"></span>
+    <button type="button" class="island__btn" data-filters-open tabindex="-1"><i class="ph-light ph-sliders-horizontal" aria-hidden="true"></i><span>Filters</span><b data-active-count></b></button>
+    <button type="button" class="island__btn island__top" data-to-top tabindex="-1" aria-label="Back to top"><i class="ph-light ph-arrow-up" aria-hidden="true"></i></button>
+  </div>
+</main>
+
+<footer class="foot foot--slim">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <svg class="mono mono--md" viewBox="0 0 120 120" aria-hidden="true"><path d="M80.3 31.7 A40 40 0 1 0 80.3 88.3" fill="none" stroke="currentColor" stroke-width="11"/><path d="M46 25 H106 M74 25 V97" stroke="var(--rose)" stroke-width="10" fill="none"/></svg>
+      <p>Built on trust,<br>driven by value.</p>
+    </div>
+    <ul class="foot__nav">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="index.html#visit">Contact</a></li>
+    </ul>
+    <div class="foot__side">
+      <a href="#" data-wa="Hi Chyne Trading, I'm looking through your inventory." target="_blank" rel="noopener">WhatsApp 84159 53383</a>
+      <a href="https://www.instagram.com/chynetrading.cars/" target="_blank" rel="noopener">Instagram</a>
+      <button class="link" type="button" data-motion-toggle>Motion: On</button>
+    </div>
+  </div>
+  <div class="wrap foot__legal">
+    <p>Demo concept, not the official site. Vehicle photos and details come from the public @chynetrading.cars Instagram posts. Prices are as posted and may have changed.</p>
+    <p>&copy; 2026 Chyne Trading Co.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="js/stock.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

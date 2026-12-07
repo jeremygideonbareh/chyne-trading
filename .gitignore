@@ -1,0 +1,6 @@
+.claude/
+assets/ig/
+assets/gen/
+*.log
+shots/
+research.md

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vehicle | Chyne Trading Co.</title>
+<meta name="description" content="Full specifications, photos and enquiry for a pre-owned two-wheeler at Chyne Trading Co., Upper Shillong.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('chyne-motion') === 'off') document.documentElement.classList.add('reduced'); } catch (e) {}
+  if (matchMedia('(pointer: coarse)').matches) document.documentElement.classList.add('touch');
+</script>
+</head>
+<body data-page="vehicle" class="is-light">
+<div class="curtain" aria-hidden="true"></div>
+
+<header class="nav is-solid" data-nav>
+  <a class="nav__logo" href="index.html" aria-label="Chyne Trading Co. home">
+    <svg class="mono mono--sm" viewBox="0 0 120 120" aria-hidden="true"><path d="M80.3 31.7 A40 40 0 1 0 80.3 88.3" fill="none" stroke="currentColor" stroke-width="11"/><path d="M46 25 H106 M74 25 V97" stroke="var(--rose)" stroke-width="10" fill="none"/></svg>
+    <span class="nav__word">Chyne</span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html#about">About</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="index.html#visit">Contact</a>
+  </nav>
+  <a class="nav__wa" href="#" data-wa="Hi Chyne Trading, I found you through your website." data-wa-vehicle target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i><span>WhatsApp</span></a>
+</header>
+
+<main class="veh" data-vehicle>
+  <div class="wrap veh__top">
+    <p class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="inventory.html">Inventory</a><span aria-hidden="true">/</span><span data-v-crumb></span></p>
+    <a class="link veh__back" href="inventory.html"><i class="ph-light ph-arrow-left" aria-hidden="true"></i> Back to inventory</a>
+  </div>
+
+  <div class="wrap veh__grid">
+    <div class="veh__gallery">
+      <div class="veh__stage" data-stage tabindex="0" aria-label="Photo gallery. Use left and right arrow keys to change photo." aria-roledescription="carousel">
+        <span class="veh__status" data-v-status></span>
+      </div>
+      <div class="veh__gnav">
+        <button type="button" data-prev aria-label="Previous photo"><i class="ph-light ph-arrow-left" aria-hidden="true"></i></button>
+        <span data-pos aria-live="polite"></span>
+        <button type="button" data-next aria-label="Next photo"><i class="ph-light ph-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="veh__thumbs" data-thumbs></div>
+    </div>
+
+    <aside class="veh__info">
+      <p class="veh__brand" data-v-brand></p>
+      <h1 class="veh__title" data-v-title></h1>
+      <p class="veh__price" data-v-price></p>
+      <p class="veh__summary" data-v-summary></p>
+      <div class="veh__cta" data-v-cta></div>
+      <p class="veh__note"><i class="ph-light ph-map-pin" aria-hidden="true"></i> Viewing at Laimer, Upper Shillong, by appointment.</p>
+    </aside>
+  </div>
+
+  <section class="wrap veh__specs" aria-labelledby="spec-title">
+    <h2 class="h2 split" id="spec-title">Specifications</h2>
+    <dl class="specgrid" data-v-specs></dl>
+    <p class="veh__src" data-v-src></p>
+  </section>
+
+  <section class="wrap veh__photos" aria-labelledby="photos-title">
+    <h2 class="h3" id="photos-title">All photos</h2>
+    <div class="photoset" data-photoset></div>
+  </section>
+
+  <section class="wrap veh__more" aria-labelledby="more-title">
+    <div class="veh__morehead">
+      <h2 class="h2 split" id="more-title">More from the yard</h2>
+      <a class="link" href="inventory.html">Full inventory</a>
+    </div>
+    <ul class="grid grid--more" data-more></ul>
+  </section>
+
+  <div class="veh__missing wrap" data-missing hidden>
+    <h1 class="h1">Vehicle not found</h1>
+    <p class="lede">This listing may have been removed. The current stock is in the inventory.</p>
+    <a class="btn btn--dark" href="inventory.html"><span>View inventory</span></a>
+  </div>
+
+  <!-- Sticky enquiry island: appears once the main buttons scroll away -->
+  <div class="island island--veh" data-island aria-hidden="true">
+    <img data-island-img alt="">
+    <span class="island__txt"><b data-island-name></b><span data-island-price></span></span>
+    <a class="btn btn--dark btn--sm" href="#" data-wa="Hi Chyne Trading, I found you through your website." data-island-wa target="_blank" rel="noopener" tabindex="-1"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i><span>Request more info</span></a>
+  </div>
+
+  <!-- Lightbox for the photo set -->
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <button class="lightbox__close" type="button" data-lb-close aria-label="Close"><i class="ph-light ph-x" aria-hidden="true"></i></button>
+    <button class="lightbox__nav lightbox__prev" type="button" data-lb-prev aria-label="Previous photo"><i class="ph-light ph-arrow-left" aria-hidden="true"></i></button>
+    <figure class="lightbox__fig" data-lb-fig></figure>
+    <button class="lightbox__nav lightbox__next" type="button" data-lb-next aria-label="Next photo"><i class="ph-light ph-arrow-right" aria-hidden="true"></i></button>
+    <span class="lightbox__pos" data-lb-pos></span>
+  </div>
+</main>
+
+<footer class="foot foot--slim">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <svg class="mono mono--md" viewBox="0 0 120 120" aria-hidden="true"><path d="M80.3 31.7 A40 40 0 1 0 80.3 88.3" fill="none" stroke="currentColor" stroke-width="11"/><path d="M46 25 H106 M74 25 V97" stroke="var(--rose)" stroke-width="10" fill="none"/></svg>
+      <p>Built on trust,<br>driven by value.</p>
+    </div>
+    <ul class="foot__nav">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="index.html#visit">Contact</a></li>
+    </ul>
+    <div class="foot__side">
+      <a href="#" data-wa="Hi Chyne Trading, I found you through your website." target="_blank" rel="noopener">WhatsApp 84159 53383</a>
+      <a href="https://www.instagram.com/chynetrading.cars/" target="_blank" rel="noopener">Instagram</a>
+      <button class="link" type="button" data-motion-toggle>Motion: On</button>
+    </div>
+  </div>
+  <div class="wrap foot__legal">
+    <p>Demo concept, not the official site. Vehicle photos and details come from the public @chynetrading.cars Instagram posts. Prices are as posted and may have changed.</p>
+    <p>&copy; 2026 Chyne Trading Co.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="js/stock.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
