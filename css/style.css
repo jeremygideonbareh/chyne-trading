@@ -617,3 +617,7 @@ body.is-light .nav { color: var(--ink); }
   .piece:nth-child(n) { grid-column: 1; margin-top: 0; }
   .deck__card { width: 64%; }
 }
+
+/* Motto photo: keep the bike centred (bike sits ~69% across the image) */
+.motto__media img { object-position: 100% 50%; }
+@media (max-width: 900px) { .motto__media img { object-position: 78% 50%; } }
